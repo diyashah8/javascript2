@@ -24,9 +24,15 @@ mainHeading.innerText = "Hello Master JavaScript (Es6+)"
 // mainHeading.classList.replace('hide', 'transform')
 
 //creating element using DOM
-const anotherHeading = document.CreateElement('h2')
+const anotherHeading = document.createElement('h2')
 anotherHeading.textContent = "I was created via DOM manipulation"
 
 //appending child
 document.body.appendChild(anotherHeading)
 
+
+
+const list = document.createElement('li')
+list.textContent = "Mango"
+list.classList.add('fruit')
+document.querySelector('ul').appendChild(list)
