@@ -42,4 +42,7 @@ console.log(divs)
 //querySelectorAll
 //querySelectorAll-  returns the node list of all the elements that matches the CSS-selector.
 const paragraphByQS = document.querySelectorAll('.para')
-console.log(paragraphByQS) 
+console.log(paragraphByQS)
+
+//day2
+
