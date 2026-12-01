@@ -34,3 +34,48 @@ const list = document.createElement('li')
 list.textContent = "Mango"
 list.classList.add('fruit')
 document.querySelector('ul').appendChild(list)
+
+// removing element/node using dom
+// list.remove()
+// document.querySelector('ul').remove()
+
+//leaf node vs child node
+
+//handling events using DOM
+//by attaching eventListener to the node
+//Syntax:
+//accessedElement.addEventListener('event-type', callbackFn)
+
+mainHeading.addEventListener('click', () => {
+    const text = mainHeading.textContent
+    alert(text)
+})
+
+list1.addEventListener('click', () => {
+    const text = list1.textContent
+    alert(text)
+})
+
+// NodeList- it is an array like datatypes that stores node/ html elements in a sequential order. 
+// It also has index starting from zero. 
+// It has length property just like an Array. 
+// It is different from array because it doesn't supports array method.
+
+const lists = document.querySelectorAll('.fruit')
+console.log(list)
+
+const demoArr = [1, 2, 3, 'elke', 100]
+//forEach method - it is a method that iterates 
+// over the iterables like nodelist, array
+
+lists.forEach(e => {
+    e.addEventListener('click', () => {
+        let data = e.textContent
+        alert(data)
+        let uppercaseData = data.toUpperCase()
+        e.textContent = uppercaseData
+    })
+})
+
+
+
