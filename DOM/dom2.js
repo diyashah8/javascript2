@@ -26,10 +26,8 @@ mainHeading.innerText = "Hello Master JavaScript (Es6+)"
 //creating element using DOM
 const anotherHeading = document.createElement('h2')
 anotherHeading.textContent = "I was created via DOM manipulation"
-
 //appending child
 document.body.appendChild(anotherHeading)
-
 
 
 const list = document.createElement('li')
