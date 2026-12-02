@@ -77,5 +77,23 @@ lists.forEach(e => {
     })
 })
 
+// Event- an event is an action that takes place in a webpages.
+/*events like
+Mouse event- click, mouseover, mouseout, mousedown
+Keyboard events- keyup, keydown, keypress
+Form events- submit, reset
+Focus event- focus, blur,  
+load event- load, 
+change event 
+scroll 
+resize 
+error */
+
+// to handle events DOM has a method called .addEventListener which can be attached to 
+// any DOM nods/elements to listen the event and provide some functionality based on  the event. 
+ 
+//To handle event we can use "inline event handlers"  as well.
+//These are basically written with html tags as an attribute.
+
 
 
