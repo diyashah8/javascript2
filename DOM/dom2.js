@@ -91,9 +91,32 @@ error */
 
 // to handle events DOM has a method called .addEventListener which can be attached to 
 // any DOM nods/elements to listen the event and provide some functionality based on  the event. 
- 
+
 //To handle event we can use "inline event handlers"  as well.
 //These are basically written with html tags as an attribute.
 
+/*mainHeading.addEventListener('mouseover', () => {
+    let data = mainHeading.textContent
+    alert(data)
+})*/
 
+let orginalText = mainHeading.textContent
+mainHeading.addEventListener('mouseover', () => {
+    let data = mainHeading.textContent
+    let uppercaseData = data.toUpperCase()
+    mainHeading.textContent = uppercaseData
+})
+// const lists = document.querySelectorAll('.fruit')
+// console.log(lists) (no need to declare since it is already decleare above)
+mainHeading.addEventListener('mouseout', () => {
+    mainHeading.textContent = orginalText
+})
+
+lists.forEach(e => {
+    e.addEventListener('click', () => {
+        let data = e.textContent
+        let uppercaseData = data.toUpperCase()
+        e.textContent = uppercaseData
+    })
+})
 
