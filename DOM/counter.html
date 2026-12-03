@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>counter</title>
+</head>
+
+<body>
+    <button type="button" id="sub-btn">-</button>
+    <h2 id="view-count">0</h2>
+    <button type="button" id="add-btn">+</button><br><br>
+    <button type="button" id="reset-Btn">Reset</button>
+    <script>
+        const subBtn = document.getElementById('sub-btn');
+        const addBtn = document.getElementById('add-btn');
+        const viewCount = document.getElementById('view-count');
+        const resetBtn = document.getElementById('reset-Btn');
+
+
+
+        let count = 0
+        //Increment
+        addBtn.addEventListener('click', () => {
+            count++
+            viewCount.textContent = count
+        })
+        //Decrement
+        subBtn.addEventListener('click', () => {
+            count--
+            viewCount.textContent = count
+        })
+        //reset
+
+        resetBtn.addEventListener('click', () => {
+            count = 0;
+            viewCount.textContent = 0
+        })
+    </script>
+</body>
+
+</html>
