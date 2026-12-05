@@ -12,9 +12,9 @@
             margin: auto;
         }
 
-        .image {
-            height: 100%;
-            width: 100%;
+        .images {
+            height: 300px;
+            width: 600px;
             object-fit: cover;
         }
     </style>
@@ -22,12 +22,12 @@
 
 <body>
     <div class="container">
-        <img class="image" src="images/a.jpg" alt="">
-        <img src="images/b.jpg" alt=""><img src="images/c.jpg" alt=""><img class="image" src="images/d.jpg" alt="">
-        <button type="button">&lt;</button>
-        <button type="button">&gt;</button>
+        <img src="images/a.jpg" id="image" alt="">
+        <button type="button" class="left">&lt;</button>
+        <button type="button" class="right">&gt;</button>
 
     </div>
+    <script src="slider.js"></script>
 </body>
 
 </html>
