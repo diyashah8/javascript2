@@ -12,7 +12,7 @@
             margin: auto;
         }
 
-        .images {
+        #image {
             height: 300px;
             width: 600px;
             object-fit: cover;
@@ -21,11 +21,10 @@
 </head>
 
 <body>
-    <div class="container">
+    <div class="container" onmouseover="stops()" onmouseout="start()">
         <img src="images/a.jpg" id="image" alt="">
         <button type="button" class="left">&lt;</button>
         <button type="button" class="right">&gt;</button>
-
     </div>
     <script src="slider.js"></script>
 </body>
