@@ -86,6 +86,23 @@ function validPassword() {
         return true
     }
 }
+//confirm password validation
+function validcPassword() {
+    let pass = document.getElementById('password').value
+    let cpass = document.getElementById('cpassword').value
+    if (cpass == '') {
+        displayMsg('confirm Password is required', 'cpasswordmsg', 'red')
+        return false
+    }
+    else if (!(pass == cpass)) {
+        displayMsg(' Password is  match', 'cpasswordmsg', 'red')
+        return false
+    }
+    else {
+        displayMsg('Password is matched', 'cpasswordmsg', 'green')
+        return true
+    }
+}
 
 //display message function
 function displayMsg(msg, id, color) {
