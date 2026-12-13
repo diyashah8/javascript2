@@ -57,8 +57,8 @@
 // getData(2)
 // getData(14)
 
-//promises
-//promise is for eventual of tasks. It is an object in javascript.
+// promises
+// promise is for eventual of tasks.It is an object in javascript.
 // It is a solution to call back hell.
 
 let promise = new Promise((resolve, reject) => {
@@ -66,6 +66,98 @@ let promise = new Promise((resolve, reject) => {
     resolve()
 });
 
+function getData(dataID, getNextData) {
+    return new promises((resolve, reject) => {
+        setTimeout(() => {
+            console.log("data", dataID);
+            resolve("success");
+            if (getNextData) {
+                getNextData();
+            }
+        }, 2000);
+    });
+}
+
+const getPromise = () => {
+    return new Promise((resolve, reject) => {
+        console.log("I am a promise");
+        resolve("success")
+        reject("error");
+    });
+}
 
 
 
+let promise5 = getPromise();
+promise.then(() => {
+    console.log("promise fullfilled");
+})
+
+let promise6 = getPromise();
+promise.catch((err) => {
+    console.log("rejected network error");
+})
+
+function asyncFunc() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("hello diya")
+            resolve("success")
+        }, 2000);
+    });
+}
+console.log("fetching data1");
+let p0 = asyncFunc();
+p0.then((res) => {
+    console.log(res);
+})
+
+console.log("fetching data1");
+let p1 = asyncFunc();
+p1.then((res) => {
+    console.log("fetching data2");
+    let p2 = asyncFunc();
+    console.log(res);
+})
+
+//promise chain
+function getData(dataID) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("hello diya")
+            resolve("success")
+        }, 2000);
+    });
+}
+getData(1).then((res) => {
+    console.log(res);
+    getData(1).then((res) => {
+        console.log(res);
+    });
+});
+
+//Async-Await 
+async function hello() {
+    console.log("hello");
+}
+
+
+function api() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("weather data");
+            resolve("200")
+        }, 2000);
+    });
+}
+async function getWeatherData() {
+    await api();
+}
+
+
+async function getAllData() {
+
+    await api(1);
+    await api(2);
+    await api(3);
+};
