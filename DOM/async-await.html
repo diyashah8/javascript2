@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="div"></div>
+    <script>
+
+        //async/await is modern javascript feature which makes asynchronous code simpler to write. 
+        // It makes easier to work with promises and perform the taska asyncally.
+        // async is used to create an asynchronous function and await is used wait till the asynchronous 
+        // task is completed.
+
+        let news = [
+            { newsTitle: 'First Title', content: 'This is the first news' },
+            { newsTitle: 'Second Title', content: 'This is the second news' },
+            { newsTitle: 'Third Title', content: 'This is the third news' },
+        ]
+
+        const showNews = () => {
+            setTimeout(() => {
+                let result = ''
+                news.forEach(post => {
+                    result += `<li>${post.newsTitle}</li>`;
+                })
+                document.querySelector('div').innerHTML = result;
+            }, 3000)
+        }
+        showNews()
+
+        // create a function addNews that returns new promise
+        const addNews = (newData) => {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    news.push(newData)
+                    let error = false
+                    if (!error) {
+                        resolve()
+                    }
+                    else {
+                        reject('Error: somethings went wrong')
+                    }
+                }, 8000)
+            })
+        }
+
+        // const asyncFunc = async () => {
+        //     await addNews({ newsTitle: 'Fourth Title', content: 'This is the fourth news' })
+        //     showNews()
+        // }
+
+        const asyncFunc = async () => {
+            try {
+                await addNews({ newsTitle: 'Fourth Title', content: 'This is the fourth news' })
+                showNews();
+            }
+            catch (err) {
+                document.write(err);
+            }
+        }
+        asyncFunc();
+
+    </script>
+</body>
+
+</html>
