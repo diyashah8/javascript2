@@ -35,3 +35,7 @@ const getFact = async () => {
     let data = await response.json();
     factPara.innerText = data.text;
 };
+
+
+// day2
+
